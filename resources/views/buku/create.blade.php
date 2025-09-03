@@ -1,0 +1,107 @@
+@extends('layouts.master')
+
+@section('title', 'Tambah Buku')
+
+@section('content')
+
+    <div class="container d-flex justify-content-center">
+        <div class="card shadow mb-4 w-100" style="max-width: 800px;">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary text-left">Tambah Buku</h6>
+            </div>
+
+            <div class="card-body">
+                <form action="{{ route('buku.store') }}" method="POST">
+                    @csrf
+
+                    <div class="row row-cols-1 row-cols-md-2 g-3">
+                        <div class="col">
+                            <label for="id_buku" class="small font-weight-bold">Kode Buku</label>
+                            <input type="text" name="id_buku" id="id_buku" class="form-control form-control-sm"
+                                placeholder="Masukkan kode buku" required value="{{ old('id_buku') }}">
+                        </div>
+
+                        <div class="col">
+                            <label for="judul_buku" class="small font-weight-bold">Judul Buku</label>
+                            <input type="text" name="judul_buku" id="judul_buku" class="form-control form-control-sm"
+                                placeholder="Masukkan judul buku" required value="{{ old('judul_buku') }}">
+                        </div>
+
+                        <div class="col">
+                            <label for="id_pengarang" class="small font-weight-bold">Pengarang</label>
+                            <select name="id_pengarang" id="id_pengarang" class="form-control form-control-sm" required>
+                                <option value="" selected disabled>-- Pilih Pengarang --</option>
+                                @foreach($pengarangList as $id => $nama)
+                                    <option value="{{ $id }}" {{ old('id_pengarang') == $id ? 'selected' : '' }}>
+                                        {{ $nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col">
+                            <label for="id_penerbit" class="small font-weight-bold">Penerbit</label>
+                            <select name="id_penerbit" id="id_penerbit" class="form-control form-control-sm" required>
+                                <option value="" selected disabled>-- Pilih Penerbit --</option>
+                                @foreach($penerbitList as $id => $nama)
+                                    <option value="{{ $id }}" {{ old('id_penerbit') == $id ? 'selected' : '' }}>
+                                        {{ $nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col">
+                            <label for="thn_terbit" class="small font-weight-bold">Tahun Terbit</label>
+                            <input type="number" name="thn_terbit" id="thn_terbit" class="form-control form-control-sm"
+                                placeholder="Masukkan tahun terbit" required value="{{ old('thn_terbit') }}">
+                        </div>
+
+                        <div class="col">
+                            <label for="bahasa" class="small font-weight-bold">Bahasa</label>
+                            <input type="text" name="bahasa" id="bahasa" class="form-control form-control-sm"
+                                placeholder="Masukkan bahasa" required value="{{ old('bahasa') }}">
+                        </div>
+
+                        <div class="col">
+                            <label for="jumlah" class="small font-weight-bold">Jumlah</label>
+                            <input type="number" name="jumlah" id="jumlah" class="form-control form-control-sm"
+                                placeholder="Masukkan jumlah buku" required value="{{ old('jumlah') }}">
+                        </div>
+
+                        <div class="col">
+                            <label for="id_kategori" class="small font-weight-bold">Kategori</label>
+                            <select name="id_kategori" id="id_kategori" class="form-control form-control-sm" required>
+                                <option value="" selected disabled>-- Pilih Kategori --</option>
+                                @foreach($kategoriList as $id => $nama)
+                                    <option value="{{ $id }}" {{ old('id_kategori') == $id ? 'selected' : '' }}>
+                                        {{ $nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col">
+                            <label for="id_rak" class="small font-weight-bold">No. Rak</label>
+                            <select name="id_rak" id="id_rak" class="form-control form-control-sm" required>
+                                <option value="" selected disabled>-- Pilih No. Rak --</option>
+                                @foreach($rakList as $id => $nmrRak)
+                                    <option value="{{ $id }}" {{ old('id_rak') == $id ? 'selected' : '' }}>
+                                        {{ $nmrRak }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ route('buku.index') }}" class="btn btn-secondary btn-sm">Kembali</a>
+                        <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+@endsection
